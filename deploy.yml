@@ -1,0 +1,21 @@
+---
+- hosts: localhost
+  connection: local
+
+  tasks:
+
+    - name: Stop Tomcat
+      shell: sudo sh /opt/tomcat/bin/shutdown.sh
+      ignore_errors: yes
+
+    - name: Wait for 5 seconds
+      pause:
+        seconds: 5
+
+    - name: Copy War File
+      copy:
+        src: target/my-maven-webapp.war
+        dest: /opt/tomcat/webapps/my-maven-webapp.war
+
+    - name: Start Tomcat
+      shell: sudo sh /opt/tomcat/bin/startup.sh
